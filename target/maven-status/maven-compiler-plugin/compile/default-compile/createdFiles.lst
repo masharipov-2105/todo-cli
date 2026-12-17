@@ -1,0 +1,11 @@
+com/masharipov2105/todo/exception/TodoException.class
+com/masharipov2105/todo/dto/CreateTaskRequest.class
+com/masharipov2105/todo/dto/TaskResponse.class
+com/masharipov2105/todo/exception/TaskNotFoundException.class
+com/masharipov2105/todo/exception/CommandNotFoundException.class
+com/masharipov2105/todo/exception/ServiceUnavailableException.class
+com/masharipov2105/todo/domain/Task.class
+com/masharipov2105/todo/exception/ValidationException.class
+com/masharipov2105/todo/App.class
+com/masharipov2105/todo/exception/DuplicateTaskException.class
+com/masharipov2105/todo/dto/UpdateTaskRequest.class

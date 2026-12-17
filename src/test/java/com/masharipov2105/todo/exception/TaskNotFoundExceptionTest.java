@@ -20,7 +20,6 @@ public class TaskNotFoundExceptionTest{
 	void idGetter(){
 
 		TaskNotFoundException exp = new TaskNotFoundException(2);
-
 		assertEquals(2, exp.getTaskId());
 	}
 }
