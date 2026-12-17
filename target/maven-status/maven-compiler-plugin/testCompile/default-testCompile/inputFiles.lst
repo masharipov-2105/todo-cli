@@ -1,0 +1,7 @@
+/home/masharipov2105/Documents/lab/java/maven-lab/console-todo/src/test/java/com/masharipov2105/todo/AppTest.java
+/home/masharipov2105/Documents/lab/java/maven-lab/console-todo/src/test/java/com/masharipov2105/todo/domain/TaskTest.java
+/home/masharipov2105/Documents/lab/java/maven-lab/console-todo/src/test/java/com/masharipov2105/todo/dto/CreateTaskRequestTest.java
+/home/masharipov2105/Documents/lab/java/maven-lab/console-todo/src/test/java/com/masharipov2105/todo/dto/TaskResponseTest.java
+/home/masharipov2105/Documents/lab/java/maven-lab/console-todo/src/test/java/com/masharipov2105/todo/dto/UpdateTaskRequestTest.java
+/home/masharipov2105/Documents/lab/java/maven-lab/console-todo/src/test/java/com/masharipov2105/todo/exception/TaskNotFoundExceptionTest.java
+/home/masharipov2105/Documents/lab/java/maven-lab/console-todo/src/test/java/com/masharipov2105/todo/exception/TodoExceptionTest.java
