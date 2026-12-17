@@ -1,7 +1,0 @@
-com/masharipov2105/todo/AppTest.class
-com/masharipov2105/todo/domain/TaskTest.class
-com/masharipov2105/todo/dto/UpdateTaskRequestTest.class
-com/masharipov2105/todo/dto/CreateTaskRequestTest.class
-com/masharipov2105/todo/dto/TaskResponseTest.class
-com/masharipov2105/todo/exception/TaskNotFoundExceptionTest.class
-com/masharipov2105/todo/exception/TodoExceptionTest.class
