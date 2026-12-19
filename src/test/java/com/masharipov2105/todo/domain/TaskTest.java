@@ -16,13 +16,13 @@ public class TaskTest{
 
 		fixedTime = LocalDateTime.of(2026, 12, 16, 14, 07);
 		newTime = LocalDateTime.of(2026, 12, 16, 14, 05);
-		task = new Task(1, "title", "description", false, fixedTime, fixedTime);
+		task = new Task("title", "description", false, fixedTime, fixedTime);
 	}
 
 	@Test
 	void idgetter(){
 
-		assertEquals(1, task.getId());
+		assertNull(task.getId());
 	}
 
 	@Test

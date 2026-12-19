@@ -6,7 +6,7 @@ import java.time.format.DateTimeFormatter;
 public class Task{
 
 	//fields
-	private int id;
+	private Integer id;
 	private String title;
 	private String description;
 	private boolean status;
@@ -14,10 +14,9 @@ public class Task{
 	private LocalDateTime updatedAt;
 
 	//constructor
-	public Task(int id_, String title_, String description_, boolean status_, LocalDateTime createdAt_, LocalDateTime updatedAt_){
+	public Task(String title_, String description_, boolean status_, LocalDateTime createdAt_, LocalDateTime updatedAt_){
 
 		//initialize
-		this.id = id_;
 		this.title = title_;
 		this.description = description_;
 		this.status = status_;
@@ -26,7 +25,7 @@ public class Task{
 	}
 
 	//getter
-	public int getId(){
+	public Integer getId(){
 
 		return this.id;
 	}
@@ -57,7 +56,7 @@ public class Task{
 	}
 
 	//setter
-	public void setId(int newId){
+	public void setId(Integer newId){
 
 		this.id = newId;
 	}
