@@ -7,12 +7,12 @@ import java.util.List;
 
 public interface TaskService{
 
-	TaskResponse createTask(CreateTaskRequest request) throws DuplicateTaskException;
+	TaskResponse createTask(CreateTaskRequest request) throws DuplicateTaskException, ValidationException;
 	List<TaskResponse> findAll();
 	List<TaskResponse> findByStatus(boolean status);
-	TaskResponse findById(int id);
-	TaskResponse findByTitle(String title);
-	TaskResponse updateTask(int id, UpdateTaskRequest request) throws TaskNotFoundException, DuplicateTaskException;
-	TaskResponse updateStatus(int id, boolean status) throws TaskNotFoundException;
-	boolean deleteTask(int id) throws TaskNotFoundException;
+	TaskResponse findById(int id) throws ValidationException;
+	TaskResponse findByTitle(String title) throws ValidationException;
+	TaskResponse updateTask(int id, UpdateTaskRequest request) throws TaskNotFoundException, DuplicateTaskException, ValidationException;
+	TaskResponse updateStatus(int id, boolean status) throws TaskNotFoundException, ValidationException;
+	boolean deleteTask(int id) throws TaskNotFoundException, ValidationException;
 }

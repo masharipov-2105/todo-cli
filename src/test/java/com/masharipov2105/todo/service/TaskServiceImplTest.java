@@ -39,6 +39,198 @@ public class TaskServiceImplTest{
 	}
 
 	@Test
+	void serviceCreateTaskNullRequest(){
+
+		ValidationException exp = assertThrows(
+
+ 			ValidationException.class,
+ 			() -> {service.createTask(null);}
+		);
+
+		assertEquals("Request must not be null", exp.getMessage());
+	}
+
+	@Test
+	void serviceCreateTaskNullTitle(){
+
+		CreateTaskRequest req = new CreateTaskRequest(
+
+			null,
+			"description",
+			false
+		);
+
+		ValidationException exp = assertThrows(
+
+ 			ValidationException.class,
+ 			() -> {service.createTask(req);}
+		);
+
+		assertEquals("Title must not be null", exp.getMessage());
+	}
+
+	@Test
+	void serviceCreateTaskInvalidTitle(){
+
+		CreateTaskRequest req = new CreateTaskRequest(
+
+			"ld",
+			"description",
+			false
+		);
+
+		ValidationException exp = assertThrows(
+
+			ValidationException.class,
+			() -> {service.createTask(req);}
+		);
+
+		assertEquals("Title length must be between " + TaskServiceImpl.TITLE_MIN_LENGTH + " and " + TaskServiceImpl.TITLE_MAX_LENGTH + " characters", exp.getMessage());
+	}
+
+	@Test
+	void serviceCreateTaskInvalidDescription(){
+
+		CreateTaskRequest req = new CreateTaskRequest(
+
+			"title",
+			"de",
+			false
+		);
+
+		ValidationException exp = assertThrows(
+
+			ValidationException.class,
+			() -> {service.createTask(req);}
+		);
+
+		assertEquals("Description length must be between " + TaskServiceImpl.DESCRIPTION_MIN_LENGTH + " and " + TaskServiceImpl.DESCRIPTION_MAX_LENGTH + " characters", exp.getMessage());
+	}
+
+
+
+	@Test
+	void serviceFindByIdInvalidId(){
+
+		service.createTask(req1);
+		ValidationException exp = assertThrows(
+
+			ValidationException.class,
+			() -> {service.findById(0);}
+		);
+
+		assertEquals("Id must be positive", exp.getMessage());
+	}
+
+	@Test
+	void serviceFindByTitileNullTitle(){
+
+		ValidationException exp = assertThrows(
+
+			ValidationException.class,
+			() -> {service.findByTitle(null);}
+		);
+
+		assertEquals("Title must not be null", exp.getMessage());
+	}
+
+	@Test
+	void serviceFindByTitleInvalidTitle(){
+
+		ValidationException exp = assertThrows(
+
+			ValidationException.class,
+			() -> {service.findByTitle("ti");}
+		);
+
+		assertEquals("Title length must be between " + TaskServiceImpl.TITLE_MIN_LENGTH + " and " + TaskServiceImpl.TITLE_MAX_LENGTH + " characters", exp.getMessage());
+	}
+
+	@Test
+	void serviceUpdateTaskInvalidId(){
+
+		ValidationException exp = assertThrows(
+
+			ValidationException.class,
+			() -> {service.updateTask(-1, updated);}
+		);
+
+		assertEquals("Id must be positive", exp.getMessage());
+	}
+
+	@Test
+	void serviceUpdateTaskNullRequest(){
+
+		service.createTask(req1);
+
+		ValidationException exp = assertThrows(
+
+			ValidationException.class,
+			() -> {service.updateTask(1, null);}
+		);
+
+		assertEquals("Request must not be null", exp.getMessage());
+	}
+
+	@Test
+	void serviceUpdateTaskInvalidTitle(){
+
+		service.createTask(req1);
+
+		UpdateTaskRequest update = new UpdateTaskRequest();
+		update.setTitle("ti");
+
+		ValidationException exp = assertThrows(
+
+			ValidationException.class,
+			() -> {service.updateTask(1, update);}
+		);
+
+		assertEquals("Title length must be between " + TaskServiceImpl.TITLE_MIN_LENGTH + " and " + TaskServiceImpl.TITLE_MAX_LENGTH + " characters", exp.getMessage());
+	}
+
+	@Test
+	void serviceUpdateTaskInvalidDescription(){
+
+		service.createTask(req1);
+
+		UpdateTaskRequest update = new UpdateTaskRequest();
+		update.setDescription("di");
+
+		ValidationException exp = assertThrows(
+
+			ValidationException.class,
+			() -> {service.updateTask(1, update);}
+		);
+
+		assertEquals("Description length must be between " + TaskServiceImpl.DESCRIPTION_MIN_LENGTH + " and " + TaskServiceImpl.DESCRIPTION_MAX_LENGTH + " characters", exp.getMessage());
+	}
+
+	@Test
+	void serviceUpdateStatusInvalidId(){
+
+		ValidationException exp = assertThrows(
+
+			ValidationException.class,
+			() -> {service.updateStatus(-1, true);}
+		);
+
+		assertEquals("Id must be positive", exp.getMessage());
+	}
+
+	@Test
+	void serviceDeleteTaskInvalidId(){
+
+		ValidationException exp = assertThrows(
+
+			ValidationException.class,
+			() -> {service.deleteTask(-1);}
+		);
+
+		assertEquals("Id must be positive", exp.getMessage());
+	}
+
+	@Test
 	void serviceCreateTask(){
 
 		TaskResponse resp = service.createTask(req1);
