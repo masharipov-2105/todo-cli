@@ -1,0 +1,234 @@
+package com.masharipov2105.todo.service;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
+
+import com.masharipov2105.todo.dto.*;
+import com.masharipov2105.todo.domain.Task;
+import com.masharipov2105.todo.exception.*;
+import com.masharipov2105.todo.repository.*;
+
+import java.util.List;
+import java.util.ArrayList;
+import java.time.LocalDateTime;
+
+public class TaskServiceImplTest{
+
+	private TaskRepository repo;
+	private TaskService service;
+	private LocalDateTime simpleTime = LocalDateTime.of(2026, 12, 21, 19, 26);
+	private CreateTaskRequest req1, req2;
+	private UpdateTaskRequest updated, updated2;
+
+	@BeforeEach
+	void setUp(){
+
+		repo = new InMemoryTaskRepositoryImpl();
+		service = new TaskServiceImpl(repo, simpleTime);
+
+		req1 = new CreateTaskRequest("title1", "description1", false);
+		req2 = new CreateTaskRequest("title2", "description2", true);
+		
+		updated = new UpdateTaskRequest();
+		updated.setTitle("new title1");
+		updated.setDescription("new description1");
+		
+		updated2 = new UpdateTaskRequest();
+		updated2.setTitle("title1");
+	}
+
+	@Test
+	void serviceCreateTask(){
+
+		TaskResponse resp = service.createTask(req1);
+		assertEquals(req1.getTitle(), resp.getTitle());
+		assertEquals(req1.getDescription(), resp.getDescription());
+		assertEquals(req1.getStatus(), resp.getStatus());
+		assertEquals(simpleTime, resp.getCreatedAt());
+	}
+
+	@Test
+	void serviceCreateTaskDuplicateTask(){
+
+		TaskResponse resp = service.createTask(req1);
+
+		DuplicateTaskException exp = assertThrows(
+
+			DuplicateTaskException.class,
+			() -> {service.createTask(req1);}
+		);
+
+		assertEquals("Task already exists: title1", exp.getMessage());
+	}
+
+	@Test
+	void serviceFindAllForEmpty(){
+
+		assertTrue(service.findAll().isEmpty());
+		service.createTask(req1);
+		assertFalse(service.findAll().isEmpty());
+	}
+
+
+	@Test
+	void serviceFindAllForNotEmpty(){
+
+		service.createTask(req1);
+		service.createTask(req2);
+
+		assertEquals(2, service.findAll().size());
+		assertEquals("title1", service.findAll().get(0).getTitle());
+		assertEquals("title2", service.findAll().get(1).getTitle());
+	}
+
+	@Test
+	void serviceFindByStatusForEmpty(){
+
+		assertTrue(service.findByStatus(true).isEmpty());
+		assertTrue(service.findByStatus(false).isEmpty());
+	}
+
+	@Test
+	void serviceFindByStatusForNotEmpty(){
+
+		service.createTask(req1);
+		service.createTask(req2);
+
+		assertEquals(1, service.findByStatus(true).size());
+		assertEquals(1, service.findByStatus(false).size());
+
+		assertEquals("title2", service.findByStatus(true).get(0).getTitle());
+		assertEquals("title1", service.findByStatus(false).get(0).getTitle());
+	}
+
+	@Test
+	void serviceFindByIdForNull(){
+
+		assertNull(service.findById(1));
+	}
+
+	@Test
+	void serviceFindByIdForNotNull(){
+
+		service.createTask(req1);
+		service.createTask(req2);
+
+		assertEquals("title1", service.findById(1).getTitle());
+		assertEquals("title2", service.findById(2).getTitle());
+	}
+
+	@Test
+	void serviceFindByTitleForNull(){
+
+		assertNull(service.findByTitle("title1"));
+	}
+
+	@Test
+	void serviceFindByTitleForNotNull(){
+
+		service.createTask(req1);
+		service.createTask(req2);
+
+		assertEquals("title1", service.findByTitle("title1").getTitle());
+		assertEquals("title2", service.findByTitle("title2").getTitle());
+	}
+
+	@Test
+	void serviceUpdateTaskNotFound(){
+
+		TaskNotFoundException exp = assertThrows(
+
+			TaskNotFoundException.class,
+			() -> {service.updateTask(1, updated);}
+		);
+
+		assertEquals("task not found: id = 1", exp.getMessage());
+	}
+
+	@Test
+	void serviceUpdateTaskSuccess(){
+
+		TaskResponse resp1 = service.createTask(req1);
+
+		assertEquals("title1", resp1.getTitle());
+		assertEquals("description1", resp1.getDescription());
+
+		TaskResponse resp2 = service.updateTask(1, updated);
+
+		assertEquals("new title1", resp2.getTitle());
+		assertEquals("new description1", resp2.getDescription());
+	}
+
+	@Test
+	void serviceUpdateTaskDuplicateTask(){
+
+		service.createTask(req1);
+		service.createTask(req2);
+
+		DuplicateTaskException exp = assertThrows(
+
+			DuplicateTaskException.class,
+			() -> {service.updateTask(2, updated2);}
+		);
+
+		assertEquals("Task already exists: title1", exp.getMessage());
+	}
+
+	@Test
+	void serviceUpdateTaskForSelfTitle(){
+
+		TaskResponse resp1 = service.createTask(req1);
+
+		TaskResponse resp2 = service.updateTask(1, updated2);
+
+		assertEquals(resp1.getTitle(), resp2.getTitle());
+
+	}
+
+	@Test
+	void serviceUpdateStatusTaskNotFound(){
+
+		TaskNotFoundException exp = assertThrows(
+
+			TaskNotFoundException.class,
+			() -> {service.updateStatus(1, true);}
+		);
+
+		assertEquals("task not found: id = 1", exp.getMessage());
+	}
+
+	@Test
+	void serviceUpdateStatus(){
+
+		TaskResponse resp1 = service.createTask(req1);
+
+		TaskResponse resp2 = service.updateStatus(1, !resp1.getStatus());
+
+		assertTrue(resp1.getStatus() != resp2.getStatus());
+	}
+
+	@Test
+	void serviceDeleteTasktaskNotFound(){
+
+		TaskNotFoundException exp = assertThrows(
+
+			TaskNotFoundException.class,
+			() -> {service.deleteTask(1);}
+		);
+
+		assertEquals("task not found: id = 1", exp.getMessage());
+	}
+
+	@Test
+	void serviceDeleteTask(){
+
+		service.createTask(req1);
+
+		assertEquals(1, service.findAll().size());
+
+		service.deleteTask(1);
+
+		assertTrue(service.findAll().isEmpty());
+	}
+}
