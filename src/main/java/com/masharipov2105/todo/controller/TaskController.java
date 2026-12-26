@@ -37,6 +37,7 @@ public class TaskController{
 		this.commands.put("status", parts -> handler.handleStatus(parts));
 		this.commands.put("update", parts -> handler.handleUpdate(parts));
 		this.commands.put("delete", parts -> handler.handleDelete(parts));
+		this.commands.put("help", parts -> handler.handleHelp(parts));
 	}
 
 	//methodes

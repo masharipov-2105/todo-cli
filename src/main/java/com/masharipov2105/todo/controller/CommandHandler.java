@@ -26,6 +26,31 @@ public class CommandHandler{
 
 	//mothods
 
+	public Boolean handleHelp(String[] parts){
+
+		if (parts.length != 1){
+
+			throw new ValidationException("Usage: help");
+		}
+
+		String commandsList = "\nAvailable commands:\n\n" + 
+  							  "create                          Create a new task (interactive: title, description)\n" +
+  							  "list all                        List all tasks\n" +
+  							  "list done                       List completed tasks\n" +
+  							  "list undone                     List not completed tasks\n" +
+  							  "find id <n>                     Find task by ID\n" +
+  							  "find title <title>              Find task by title\n" +
+  							  "status <id> done                Mark task as done\n" +
+  							  "status <id> undone              Mark task as undone\n" +
+  							  "update                          Update task title/description (interactive: id, title, description)\n" +
+ 							  "delete <id>                     Delete task by ID\n" +
+  							  "help                            Show this help\n" + 
+  							  "exit                            Exit the application\n";
+
+		System.out.println(commandsList);
+		return true;
+	}
+
 	public Boolean handleCreate(String[] parts){
 
 		if (parts.length != 1){
