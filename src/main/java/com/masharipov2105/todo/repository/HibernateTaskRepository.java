@@ -40,7 +40,7 @@ public class HibernateTaskRepository implements TaskRepository {
     @Override
     public Task findById(int id) {
         return sessionFactory.fromTransaction(session ->
-            session.get(Task.class, id)
+            session.find(Task.class, id)
         );
     }
 
@@ -64,7 +64,7 @@ public class HibernateTaskRepository implements TaskRepository {
     @Override
     public Task updateStatus(int id, boolean status) {
         return sessionFactory.fromTransaction(session -> {
-            Task task = session.get(Task.class, id);
+            Task task = session.find(Task.class, id);
             if (task == null) {
                 return null;
             }
@@ -76,7 +76,7 @@ public class HibernateTaskRepository implements TaskRepository {
     @Override
     public boolean delete(int id) {
         return sessionFactory.fromTransaction(session -> {
-            Task task = session.get(Task.class, id);
+            Task task = session.find(Task.class, id);
             if (task == null) {
                 return false;
             }
