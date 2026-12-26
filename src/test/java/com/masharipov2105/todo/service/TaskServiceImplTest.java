@@ -18,7 +18,7 @@ public class TaskServiceImplTest{
 	private TaskRepository repo;
 	private TaskService service;
 	private LocalDateTime simpleTime = LocalDateTime.of(2026, 12, 21, 19, 26);
-	private CreateTaskRequest req1, req2;
+	private CreateTaskRequest req1, req2, req3;
 	private UpdateTaskRequest updated, updated2;
 
 	@BeforeEach
@@ -29,6 +29,7 @@ public class TaskServiceImplTest{
 
 		req1 = new CreateTaskRequest("title1", "description1", false);
 		req2 = new CreateTaskRequest("title2", "description2", true);
+		req3 = new CreateTaskRequest("title1 ", "description1", false);
 		
 		updated = new UpdateTaskRequest();
 		updated.setTitle("new title1");
@@ -70,6 +71,25 @@ public class TaskServiceImplTest{
 	}
 
 	@Test
+	void serviceCreateTaskEmptyTitle(){
+
+		CreateTaskRequest req = new CreateTaskRequest(
+
+			"  ",
+			"description",
+			false
+		);
+
+		ValidationException exp = assertThrows(
+
+ 			ValidationException.class,
+ 			() -> {service.createTask(req);}
+		);
+
+		assertEquals("Title must not be empty", exp.getMessage());
+	}
+
+	@Test
 	void serviceCreateTaskInvalidTitle(){
 
 		CreateTaskRequest req = new CreateTaskRequest(
@@ -106,8 +126,6 @@ public class TaskServiceImplTest{
 
 		assertEquals("Description length must be between " + TaskServiceImpl.DESCRIPTION_MIN_LENGTH + " and " + TaskServiceImpl.DESCRIPTION_MAX_LENGTH + " characters", exp.getMessage());
 	}
-
-
 
 	@Test
 	void serviceFindByIdInvalidId(){
@@ -204,6 +222,21 @@ public class TaskServiceImplTest{
 		);
 
 		assertEquals("Description length must be between " + TaskServiceImpl.DESCRIPTION_MIN_LENGTH + " and " + TaskServiceImpl.DESCRIPTION_MAX_LENGTH + " characters", exp.getMessage());
+	}
+
+	@Test
+	void serviceCreateTaskDuplicateTask2(){
+
+		service.createTask(req1);
+
+		DuplicateTaskException exp = assertThrows(
+
+			DuplicateTaskException.class,
+			() -> {service.createTask(req3);}
+		);
+
+		assertEquals("Task already exists: title1", exp.getMessage());
+
 	}
 
 	@Test
